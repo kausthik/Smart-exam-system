@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:          #0d0f14;
+    --surface:     #13161e;
+    --surface-2:   #1a1d27;
+    --surface-3:   #22263a;
+    --border:      rgba(255,255,255,0.08);
+    --border-2:    rgba(255,255,255,0.14);
+    --text:        #e8e6f0;
+    --text-2:      #8b89a0;
+    --text-3:      #5a5870;
+    --accent:      #6c63ff;
+    --accent-2:    #8b85ff;
+    --accent-glow: rgba(108,99,255,0.25);
+    --student:     #22d3a0;
+    --teacher:     #f59e0b;
+    --admin:       #ef4444;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar          { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track    { background: var(--surface); }
+  ::-webkit-scrollbar-thumb    { background: var(--border-2); border-radius: 999px; }
+  ::selection                  { background: rgba(108,99,255,0.2); color: var(--accent-2); }
+}
+
+@layer components {
+  /* Input focus ring */
+  .input-base {
+    @apply w-full rounded-xl bg-surface-2 border border-white/[0.08] px-4 py-3 text-sm text-[var(--text)]
+           placeholder:text-[var(--text-3)] outline-none
+           transition-colors duration-150
+           focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)];
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 rounded-xl px-5 py-3
+           bg-[var(--accent)] text-white font-medium text-sm
+           hover:bg-[var(--accent-2)] active:scale-[0.98]
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply flex items-center justify-center gap-2 rounded-xl px-5 py-3
+           bg-white/5 text-[var(--text-2)] font-medium text-sm border border-white/[0.08]
+           hover:bg-white/10 hover:text-[var(--text)]
+           transition-all duration-150;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-[var(--surface)] border border-white/[0.08] rounded-2xl;
+  }
+
+  /* Stat badge */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+/* Spinner keyframe */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  display: inline-block;
+}
+
+/* Page fade-in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.3s ease both; }
